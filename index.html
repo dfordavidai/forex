@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FX Naija Pro — Forex for Nigerian Beginners</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:#00C853;--green-dark:#009624;--green-glow:rgba(0,200,83,0.15);
+  --red:#FF3D57;--gold:#FFB300;--blue:#3B82F6;
+  --dark:#080D18;--dark2:#0F1623;--dark3:#161E2E;--card:#131B2B;
+  --border:rgba(255,255,255,0.07);--text:#E4EAF4;--muted:#7A8CA0;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--dark);color:var(--text);font-family:'DM Sans',sans-serif;font-size:15px;line-height:1.65;overflow-x:hidden;}
+
+/* ── HEADER ── */
+header{background:linear-gradient(155deg,#060D1F 0%,#081A10 100%);padding:0;position:relative;overflow:hidden;}
+header::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;background:radial-gradient(circle,rgba(0,200,83,0.13) 0%,transparent 70%);border-radius:50%;}
+header::after{content:'';position:absolute;bottom:-60px;left:-40px;width:220px;height:220px;background:radial-gradient(circle,rgba(255,179,0,0.07) 0%,transparent 70%);border-radius:50%;}
+.header-inner{padding:28px 18px 30px;position:relative;z-index:1;}
+.logo{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.logo-icon{width:40px;height:40px;background:var(--green);border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 20px rgba(0,200,83,0.45);}
+.logo-text{font-family:'Syne',sans-serif;font-weight:800;font-size:21px;letter-spacing:-0.5px;}
+.logo-text span{color:var(--green);}
+.logo-ver{background:rgba(0,200,83,0.15);color:var(--green);font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 7px;border-radius:20px;border:1px solid rgba(0,200,83,0.3);margin-left:4px;}
+.header-badge{display:inline-block;background:rgba(0,200,83,0.1);border:1px solid rgba(0,200,83,0.25);color:var(--green);font-size:11px;font-weight:500;letter-spacing:1.1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:12px;}
+header h1{font-family:'Syne',sans-serif;font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-0.5px;margin-bottom:10px;}
+header h1 .hl{color:var(--green);}
+header p.sub{color:var(--muted);font-size:13.5px;max-width:340px;margin-bottom:18px;}
+.ticker-bar{background:var(--dark3);border-top:1px solid var(--border);border-bottom:1px solid var(--border);overflow:hidden;padding:9px 0;}
+.ticker-inner{display:flex;gap:30px;animation:ticker 22s linear infinite;white-space:nowrap;}
+@keyframes ticker{0%{transform:translateX(0);}100%{transform:translateX(-50%);}}
+.tick-item{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;flex-shrink:0;}
+.tick-item .pair{color:var(--muted);}
+.tick-item .price{color:var(--text);font-weight:600;}
+.tick-item .chg.up{color:var(--green);}
+.tick-item .chg.dn{color:var(--red);}
+
+/* ── NAV TABS ── */
+.nav-tabs{display:flex;overflow-x:auto;background:var(--dark2);border-bottom:1px solid var(--border);padding:0 10px;scrollbar-width:none;position:sticky;top:0;z-index:100;}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.tab-btn{flex-shrink:0;background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;padding:13px 13px;cursor:pointer;border-bottom:2px solid transparent;transition:all 0.2s;white-space:nowrap;}
+.tab-btn.active{color:var(--green);border-bottom-color:var(--green);}
+
+/* ── MAIN ── */
+main{padding:18px 15px 86px;}
+.section{display:none;}
+.section.active{display:block;}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;position:relative;overflow:hidden;}
+.card-accent{border-left:3px solid var(--green);}
+.card-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.card-title .icon{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;background:var(--green-glow);flex-shrink:0;}
+.card p{color:var(--muted);font-size:14px;}
+.sec-heading{font-family:'Syne',sans-serif;font-size:21px;font-weight:800;letter-spacing:-0.3px;margin-bottom:4px;}
+.sec-sub{color:var(--muted);font-size:13px;margin-bottom:18px;}
+
+/* ── INFO LIST ── */
+.info-list{list-style:none;}
+.info-list li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--muted);}
+.info-list li:last-child{border-bottom:none;}
+.info-list li .bullet{width:20px;height:20px;background:var(--green-glow);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--green);flex-shrink:0;margin-top:2px;}
+
+/* ── ALERTS ── */
+.alert{display:flex;gap:10px;align-items:flex-start;padding:13px;border-radius:12px;margin-bottom:13px;font-size:13px;}
+.alert-warn{background:rgba(255,179,0,0.09);border:1px solid rgba(255,179,0,0.2);color:var(--gold);}
+.alert-danger{background:rgba(255,61,87,0.09);border:1px solid rgba(255,61,87,0.2);color:var(--red);}
+.alert-info{background:rgba(0,200,83,0.07);border:1px solid rgba(0,200,83,0.18);color:var(--green);}
+.alert .al-icon{font-size:17px;flex-shrink:0;}
+
+/* ── BADGES ── */
+.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:0.5px;}
+.badge-green{background:rgba(0,200,83,0.14);color:var(--green);}
+.badge-gold{background:rgba(255,179,0,0.14);color:var(--gold);}
+.badge-red{background:rgba(255,61,87,0.14);color:var(--red);}
+.badge-blue{background:rgba(59,130,246,0.14);color:var(--blue);}
+
+/* ── NAIJA NOTE ── */
+.naija-note{background:linear-gradient(135deg,rgba(0,150,36,0.13),rgba(0,200,83,0.04));border:1px solid rgba(0,200,83,0.22);border-radius:14px;padding:15px;margin-bottom:14px;}
+.naija-note .flag{font-size:20px;margin-bottom:7px;}
+.naija-note h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:5px;}
+.naija-note p{color:var(--muted);font-size:13px;}
+
+/* ── BUTTONS ── */
+.btn-green{width:100%;background:var(--green);color:#000;border:none;border-radius:12px;font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;padding:13px;cursor:pointer;transition:all 0.2s;letter-spacing:0.2px;}
+.btn-green:hover{background:#00E060;transform:translateY(-1px);}
+.btn-green:active{transform:translateY(0);}
+.btn-outline{background:transparent;color:var(--green);border:1px solid var(--green);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;padding:8px 14px;cursor:pointer;transition:all 0.2s;}
+.btn-outline:hover{background:var(--green-glow);}
+
+/* ── PAIR TABLE ── */
+.pair-table{width:100%;border-collapse:collapse;}
+.pair-table th{font-size:10.5px;letter-spacing:0.8px;text-transform:uppercase;color:var(--muted);font-weight:500;padding:7px 0;text-align:left;border-bottom:1px solid var(--border);}
+.pair-table td{padding:11px 0;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;}
+.pair-table tr:last-child td{border-bottom:none;}
+.pair-name{font-weight:600;font-family:'Syne',sans-serif;font-size:14px;}
+.pair-desc{color:var(--muted);font-size:11px;}
+
+/* ── STEP CARDS ── */
+.step-card{display:flex;gap:13px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:11px;}
+.step-num{width:32px;height:32px;border-radius:50%;background:var(--green);color:#000;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.step-body h3{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;margin-bottom:3px;}
+.step-body p{color:var(--muted);font-size:13px;}
+
+/* ── GLOSSARY ── */
+.gloss-item{padding:13px 0;border-bottom:1px solid var(--border);}
+.gloss-item:last-child{border-bottom:none;}
+.gloss-term{font-family:'Syne',sans-serif;font-weight:700;color:var(--green);font-size:14.5px;margin-bottom:3px;}
+.gloss-def{color:var(--muted);font-size:13px;}
+
+/* ── QUIZ ── */
+.quiz-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:14px;}
+.quiz-q{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:13px;}
+.quiz-options{display:flex;flex-direction:column;gap:9px;}
+.quiz-opt{background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:11px 13px;font-size:13.5px;cursor:pointer;transition:all 0.2s;text-align:left;color:var(--text);font-family:'DM Sans',sans-serif;}
+.quiz-opt:hover{border-color:var(--green);background:var(--green-glow);}
+.quiz-opt.correct{background:rgba(0,200,83,0.13);border-color:var(--green);color:var(--green);}
+.quiz-opt.wrong{background:rgba(255,61,87,0.1);border-color:var(--red);color:var(--red);}
+.quiz-feedback{margin-top:11px;padding:9px 13px;border-radius:10px;font-size:13px;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.ok{background:rgba(0,200,83,0.09);color:var(--green);}
+.quiz-feedback.fail{background:rgba(255,61,87,0.09);color:var(--red);}
+
+/* ── SIMULATOR ── */
+.sim-box{background:var(--dark3);border-radius:13px;padding:14px;margin-bottom:14px;border:1px solid var(--border);}
+.sim-label{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:0.8px;margin-bottom:3px;}
+.sim-value{font-family:'Syne',sans-serif;font-size:24px;font-weight:800;}
+.sim-value.profit{color:var(--green);}
+.sim-value.loss{color:var(--red);}
+.sim-value.neutral{color:var(--text);}
+.sim-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px;}
+.sim-input-wrap{display:flex;flex-direction:column;gap:4px;}
+.sim-input-label{font-size:11.5px;color:var(--muted);}
+.sim-input{background:var(--dark);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;padding:10px 11px;width:100%;outline:none;transition:border-color 0.2s;}
+.sim-input:focus{border-color:var(--green);}
+.sim-select{background:var(--dark);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'DM Sans',sans-serif;font-size:13.5px;padding:10px 11px;width:100%;outline:none;appearance:none;cursor:pointer;}
+
+/* ── PROGRESS ── */
+.progress-bar-wrap{background:var(--dark3);border-radius:20px;height:6px;overflow:hidden;margin-top:8px;}
+.progress-bar{background:var(--green);height:100%;border-radius:20px;transition:width 0.5s ease;box-shadow:0 0 10px rgba(0,200,83,0.4);}
+
+/* ── BROKERS ── */
+.broker-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px;margin-bottom:11px;display:flex;gap:13px;align-items:flex-start;}
+.broker-logo{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;background:var(--dark3);flex-shrink:0;}
+.broker-name{font-family:'Syne',sans-serif;font-weight:700;font-size:14.5px;margin-bottom:2px;}
+.broker-info{color:var(--muted);font-size:12px;margin-bottom:6px;}
+.tags{display:flex;flex-wrap:wrap;gap:5px;}
+
+/* ── VIDEO ACADEMY ── */
+.video-section-label{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:var(--green);font-weight:600;margin:20px 0 10px;display:flex;align-items:center;gap:8px;}
+.video-section-label::after{content:'';flex:1;height:1px;background:var(--border);}
+.video-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:13px;}
+.video-thumb{position:relative;width:100%;padding-top:56.25%;background:#0a0f1a;cursor:pointer;overflow:hidden;}
+.video-thumb img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform 0.3s;}
+.video-thumb:hover img{transform:scale(1.04);}
+.play-btn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;background:rgba(0,200,83,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 20px rgba(0,0,0,0.5);transition:all 0.2s;}
+.video-thumb:hover .play-btn{background:var(--green);transform:translate(-50%,-50%) scale(1.08);}
+.video-embed{position:absolute;top:0;left:0;width:100%;height:100%;border:none;display:none;}
+.video-meta{padding:13px 14px;}
+.video-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:4px;}
+.video-desc{color:var(--muted);font-size:12.5px;margin-bottom:8px;}
+.video-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.video-dur{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.thumb-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.5) 0%,transparent 60%);}
+
+/* ── CANDLESTICK ── */
+.candle-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:0;}
+.candle-card{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:14px;text-align:center;}
+.candle-viz{height:90px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;position:relative;}
+.candle-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:4px;}
+.candle-signal{font-size:11px;margin-bottom:4px;}
+.candle-meaning{color:var(--muted);font-size:11.5px;line-height:1.4;}
+
+/* SVG candles */
+svg.candle{overflow:visible;}
+
+/* ── ECONOMIC CALENDAR ── */
+.cal-header{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.cal-header::-webkit-scrollbar{display:none;}
+.cal-day-btn{flex-shrink:0;background:var(--dark3);border:1px solid var(--border);border-radius:10px;padding:8px 14px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer;transition:all 0.2s;white-space:nowrap;}
+.cal-day-btn.active{background:var(--green-glow);border-color:var(--green);color:var(--green);}
+.event-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 14px;margin-bottom:10px;display:flex;gap:12px;align-items:flex-start;}
+.event-time{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--muted);min-width:52px;margin-top:2px;}
+.event-body{flex:1;}
+.event-name{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;margin-bottom:3px;}
+.event-country{color:var(--muted);font-size:12px;margin-bottom:5px;}
+.event-impact{display:inline-flex;gap:3px;align-items:center;}
+.impact-dot{width:8px;height:8px;border-radius:50%;}
+.impact-dot.high{background:var(--red);}
+.impact-dot.medium{background:var(--gold);}
+.impact-dot.low{background:var(--green);}
+.impact-dot.off{background:var(--border);}
+.event-vals{display:flex;gap:10px;margin-top:6px;font-size:12px;}
+.event-val-item{display:flex;flex-direction:column;gap:1px;}
+.event-val-label{color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;}
+.event-val-num{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;}
+.event-val-num.positive{color:var(--green);}
+.event-val-num.negative{color:var(--red);}
+
+/* ── 30-DAY ROADMAP ── */
+.week-card{background:var(--card);border:1px solid var(--border);border-radius:14px;margin-bottom:12px;overflow:hidden;}
+.week-header{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;}
+.week-num{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;flex-shrink:0;}
+.week-num.w1{background:rgba(0,200,83,0.15);color:var(--green);}
+.week-num.w2{background:rgba(59,130,246,0.15);color:var(--blue);}
+.week-num.w3{background:rgba(255,179,0,0.15);color:var(--gold);}
+.week-num.w4{background:rgba(255,61,87,0.15);color:var(--red);}
+.week-info{flex:1;}
+.week-title{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;margin-bottom:2px;}
+.week-sub{color:var(--muted);font-size:12px;}
+.week-toggle{color:var(--muted);font-size:18px;transition:transform 0.3s;}
+.week-toggle.open{transform:rotate(180deg);}
+.week-body{display:none;padding:0 16px 14px;}
+.week-body.open{display:block;}
+.day-item{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.day-item:last-child{border-bottom:none;}
+.day-num{font-family:'Syne',sans-serif;font-weight:700;color:var(--muted);font-size:12px;min-width:36px;margin-top:1px;}
+.day-task{color:var(--muted);}
+.day-task strong{color:var(--text);}
+.day-check{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--border);background:var(--dark3);cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;transition:all 0.2s;margin-top:1px;}
+.day-check.done{background:var(--green);border-color:var(--green);color:#000;}
+.roadmap-progress{margin-bottom:18px;}
+.rp-top{display:flex;justify-content:space-between;margin-bottom:6px;}
+.rp-label{font-size:13px;color:var(--muted);}
+.rp-pct{font-family:'Syne',sans-serif;font-weight:800;color:var(--green);font-size:14px;}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark2);border-top:1px solid var(--border);display:flex;z-index:200;padding-bottom:env(safe-area-inset-bottom);}
+.bnav-btn{flex:1;background:none;border:none;color:var(--muted);font-family:'DM Sans',sans-serif;font-size:9.5px;font-weight:500;padding:9px 3px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;transition:color 0.2s;letter-spacing:0.2px;}
+.bnav-btn .bnav-icon{font-size:19px;}
+.bnav-btn.active{color:var(--green);}
+
+/* ── DISCLAIMER ── */
+.disclaimer{margin-top:22px;padding:13px;background:var(--dark3);border-radius:10px;font-size:11px;color:var(--muted);text-align:center;border:1px solid var(--border);line-height:1.6;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.section.active .card,.section.active .step-card,.section.active .broker-card,.section.active .quiz-card,.section.active .video-card,.section.active .candle-card,.section.active .event-card,.section.active .week-card{animation:fadeUp 0.3s ease both;}
+.section.active .card:nth-child(2),.section.active .step-card:nth-child(2),.section.active .video-card:nth-child(2),.section.active .week-card:nth-child(2){animation-delay:0.05s;}
+.section.active .card:nth-child(3),.section.active .step-card:nth-child(3),.section.active .week-card:nth-child(3){animation-delay:0.1s;}
+.section.active .card:nth-child(4),.section.active .step-card:nth-child(4),.section.active .week-card:nth-child(4){animation-delay:0.15s;}
+.section.active .step-card:nth-child(5){animation-delay:0.2s;}
+.section.active .step-card:nth-child(6){animation-delay:0.25s;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <div class="logo-icon">📈</div>
+      <div class="logo-text">FX<span>Naija</span> <span class="logo-ver">PRO v2</span></div>
+    </div>
+    <div class="header-badge">🇳🇬 Built for Nigerian Traders</div>
+    <h1>Learn Forex.<br><span class="hl">Trade Smart.</span><br>Build Wealth.</h1>
+    <p class="sub">Your complete beginner toolkit — from first lesson to first profitable trade.</p>
+  </div>
+  <div class="ticker-bar">
+    <div class="ticker-inner" id="tickerInner">
+      <div class="tick-item"><span class="pair">USD/NGN</span><span class="price">1,590</span><span class="chg up">▲ +0.3%</span></div>
+      <div class="tick-item"><span class="pair">EUR/USD</span><span class="price">1.0845</span><span class="chg dn">▼ -0.12%</span></div>
+      <div class="tick-item"><span class="pair">GBP/USD</span><span class="price">1.2715</span><span class="chg up">▲ +0.08%</span></div>
+      <div class="tick-item"><span class="pair">USD/JPY</span><span class="price">149.30</span><span class="chg up">▲ +0.22%</span></div>
+      <div class="tick-item"><span class="pair">XAU/USD</span><span class="price">2,185</span><span class="chg up">▲ +0.55%</span></div>
+      <div class="tick-item"><span class="pair">GBP/JPY</span><span class="price">189.82</span><span class="chg dn">▼ -0.09%</span></div>
+      <div class="tick-item"><span class="pair">USD/NGN</span><span class="price">1,590</span><span class="chg up">▲ +0.3%</span></div>
+      <div class="tick-item"><span class="pair">EUR/USD</span><span class="price">1.0845</span><span class="chg dn">▼ -0.12%</span></div>
+      <div class="tick-item"><span class="pair">GBP/USD</span><span class="price">1.2715</span><span class="chg up">▲ +0.08%</span></div>
+      <div class="tick-item"><span class="pair">USD/JPY</span><span class="price">149.30</span><span class="chg up">▲ +0.22%</span></div>
+      <div class="tick-item"><span class="pair">XAU/USD</span><span class="price">2,185</span><span class="chg up">▲ +0.55%</span></div>
+      <div class="tick-item"><span class="pair">GBP/JPY</span><span class="price">189.82</span><span class="chg dn">▼ -0.09%</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<div class="nav-tabs" id="navTabs">
+  <button class="tab-btn active" onclick="showSection('basics',this)">Basics</button>
+  <button class="tab-btn" onclick="showSection('videos',this)">📹 Videos</button>
+  <button class="tab-btn" onclick="showSection('candles',this)">🕯️ Candles</button>
+  <button class="tab-btn" onclick="showSection('calendar',this)">📅 Calendar</button>
+  <button class="tab-btn" onclick="showSection('roadmap',this)">🗓️ Roadmap</button>
+  <button class="tab-btn" onclick="showSection('pairs',this)">Pairs</button>
+  <button class="tab-btn" onclick="showSection('howto',this)">How To Trade</button>
+  <button class="tab-btn" onclick="showSection('risk',this)">Risk</button>
+  <button class="tab-btn" onclick="showSection('simulator',this)">Simulator</button>
+  <button class="tab-btn" onclick="showSection('brokers',this)">Brokers</button>
+  <button class="tab-btn" onclick="showSection('glossary',this)">Glossary</button>
+  <button class="tab-btn" onclick="showSection('quiz',this)">Quiz</button>
+</div>
+
+<main>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- BASICS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="basics" class="section active">
+  <div class="sec-heading">What is Forex? 🌍</div>
+  <p class="sec-sub">The world's largest financial market — open 24 hours, 5 days a week.</p>
+
+  <div class="naija-note">
+    <div class="flag">🇳🇬</div>
+    <h3>Why Forex Matters for Nigerians</h3>
+    <p>Every time a business buys dollars using Naira, that's Forex. With the Naira's history of devaluation, many Nigerians trade Forex to preserve and grow wealth in foreign currencies. You can start with as little as $10 on a micro account.</p>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title"><span class="icon">💱</span> What is the Forex Market?</div>
+    <p>Forex (Foreign Exchange) is the global market where currencies are bought and sold. It trades over <strong style="color:var(--text)">$7.5 trillion every single day</strong> — bigger than all stock markets combined. It runs 24/5 electronically between banks, institutions, and individual traders worldwide.</p>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title"><span class="icon">⏰</span> Trading Sessions (West Africa Time)</div>
+    <ul class="info-list">
+      <li><span class="bullet">1</span><div><strong style="color:var(--text)">Sydney:</strong> 10 PM – 7 AM WAT. Quiet start to the week.</div></li>
+      <li><span class="bullet">2</span><div><strong style="color:var(--text)">Tokyo:</strong> Midnight – 9 AM WAT. Active for JPY pairs.</div></li>
+      <li><span class="bullet">3</span><div><strong style="color:var(--text)">London:</strong> 8 AM – 5 PM WAT. 🔥 Most volatile. Best for most traders.</div></li>
+      <li><span class="bullet">4</span><div><strong style="color:var(--text)">New York:</strong> 1 PM – 10 PM WAT. Very active, especially 1–5 PM overlap with London.</div></li>
+    </ul>
+  </div>
+
+  <div class="card card-accent">
+    <div class="card-title"><span class="icon">🎯</span> 3 Ways to Profit in Forex</div>
+    <ul class="info-list">
+      <li><span class="bullet">1</span><div><strong style="color:var(--text)">Buy (Go Long):</strong> Buy a currency pair expecting the base to strengthen.</div></li>
+      <li><span class="bullet">2</span><div><strong style="color:var(--text)">Sell (Go Short):</strong> Sell expecting price to fall — buy back cheaper later.</div></li>
+      <li><span class="bullet">3</span><div><strong style="color:var(--text)">Carry Trade:</strong> Earn interest on currency pairs with high rate differentials.</div></li>
+    </ul>
+  </div>
+
+  <div class="alert alert-warn">
+    <span class="al-icon">⚠️</span>
+    <span><strong>Reality Check:</strong> Most retail traders lose money initially. Success requires learning, discipline, and practice. Always start with a FREE demo account.</span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- VIDEO ACADEMY -->
+<!-- ═══════════════════════════════════════ -->
+<section id="videos" class="section">
+  <div class="sec-heading">Video Academy 📹</div>
+  <p class="sec-sub">Curated tutorials from the best free Forex educators on YouTube. Tap to watch inline.</p>
+
+  <div class="alert alert-info">
+    <span class="al-icon">💡</span>
+    <span>All videos are from trusted, free educators. Watch them in order for the best learning experience.</span>
+  </div>
+
+  <div class="video-section-label">🟢 Start Here — Absolute Basics</div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'dDt7iniLyRY')">
+      <img src="https://img.youtube.com/vi/dDt7iniLyRY/hqdefault.jpg" alt="Forex For Beginners">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">Forex Trading for Beginners — Full Course</div>
+      <div class="video-desc">The best starting point. Covers what Forex is, how it works, and how to read charts from zero.</div>
+      <div class="video-tags">
+        <span class="badge badge-green">Beginner</span>
+        <span class="badge badge-blue">Full Course</span>
+        <span class="video-dur">⏱ ~45 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'tQBaEpAUKJI')">
+      <img src="https://img.youtube.com/vi/tQBaEpAUKJI/hqdefault.jpg" alt="How Forex Works">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">How Does Forex Trading Work? (Simple Explanation)</div>
+      <div class="video-desc">Clear, jargon-free explanation of how currency trading actually works. Perfect for day 1.</div>
+      <div class="video-tags">
+        <span class="badge badge-green">Beginner</span>
+        <span class="video-dur">⏱ ~12 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-section-label">📊 Charts & Technical Analysis</div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'C7FLE3ElFjQ')">
+      <img src="https://img.youtube.com/vi/C7FLE3ElFjQ/hqdefault.jpg" alt="Candlestick Charts">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">Candlestick Charts for Beginners — Learn to Read Them</div>
+      <div class="video-desc">How to read candlestick charts — the essential skill every trader needs before placing their first trade.</div>
+      <div class="video-tags">
+        <span class="badge badge-gold">Charts</span>
+        <span class="badge badge-green">Beginner</span>
+        <span class="video-dur">⏱ ~18 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'eynxyoKgpng')">
+      <img src="https://img.youtube.com/vi/eynxyoKgpng/hqdefault.jpg" alt="Support and Resistance">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">Support & Resistance — The #1 Beginner Strategy</div>
+      <div class="video-desc">How to identify key price levels where the market repeatedly bounces. The foundation of most trading strategies.</div>
+      <div class="video-tags">
+        <span class="badge badge-gold">Strategy</span>
+        <span class="video-dur">⏱ ~20 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-section-label">🛡️ Risk Management</div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'NTg_GFonCkE')">
+      <img src="https://img.youtube.com/vi/NTg_GFonCkE/hqdefault.jpg" alt="Risk Management">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">Forex Risk Management — How to NOT Blow Your Account</div>
+      <div class="video-desc">The most important video on this list. Covers stop loss, position sizing, and the 2% rule. Watch before you trade real money.</div>
+      <div class="video-tags">
+        <span class="badge badge-red">Critical</span>
+        <span class="badge badge-green">Must Watch</span>
+        <span class="video-dur">⏱ ~22 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-section-label">🧠 Psychology & Mindset</div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'vFMXqejXwhU')">
+      <img src="https://img.youtube.com/vi/vFMXqejXwhU/hqdefault.jpg" alt="Trading Psychology">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">Forex Trading Psychology — Why Traders Fail</div>
+      <div class="video-desc">Why most beginners fail has nothing to do with strategy. FOMO, greed, and revenge trading explained with solutions.</div>
+      <div class="video-tags">
+        <span class="badge badge-blue">Mindset</span>
+        <span class="video-dur">⏱ ~16 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="video-section-label">🖥️ Platform & Demo Trading</div>
+
+  <div class="video-card">
+    <div class="video-thumb" onclick="loadVideo(this,'D4L5DXkIeMA')">
+      <img src="https://img.youtube.com/vi/D4L5DXkIeMA/hqdefault.jpg" alt="MT4 Tutorial">
+      <div class="thumb-overlay"></div>
+      <div class="play-btn">▶</div>
+      <iframe class="video-embed" allowfullscreen allow="autoplay"></iframe>
+    </div>
+    <div class="video-meta">
+      <div class="video-title">MetaTrader 4 (MT4) Tutorial for Beginners</div>
+      <div class="video-desc">Step-by-step walkthrough of the MT4 platform — how to place trades, set stop losses, read charts, and manage positions.</div>
+      <div class="video-tags">
+        <span class="badge badge-blue">MT4/MT5</span>
+        <span class="badge badge-green">Beginner</span>
+        <span class="video-dur">⏱ ~25 min</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="naija-note" style="margin-top:8px;">
+    <div class="flag">🇳🇬</div>
+    <h3>Naija Tip — Finding More Videos</h3>
+    <p>Search YouTube for "BabyPips Forex" and "Rayner Teo Forex" for hundreds more free, high-quality lessons. Avoid paid signal groups — the best education is free.</p>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ These are third-party YouTube videos. FX Naija is not affiliated with any channel. Always verify information independently.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- CANDLESTICK GUIDE -->
+<!-- ═══════════════════════════════════════ -->
+<section id="candles" class="section">
+  <div class="sec-heading">Candlestick Patterns 🕯️</div>
+  <p class="sec-sub">Learn to read the market's language. These patterns repeat on every chart, every day.</p>
+
+  <div class="card" style="margin-bottom:16px;">
+    <div class="card-title"><span class="icon">📖</span> How to Read a Candlestick</div>
+    <div style="display:flex;justify-content:center;margin:16px 0;">
+      <svg width="220" height="140" viewBox="0 0 220 140">
+        <!-- Bearish candle -->
+        <line x1="60" y1="10" x2="60" y2="30" stroke="#FF3D57" stroke-width="2"/>
+        <rect x="42" y="30" width="36" height="70" fill="#FF3D57" rx="3"/>
+        <line x1="60" y1="100" x2="60" y2="125" stroke="#FF3D57" stroke-width="2"/>
+        <text x="60" y="8" fill="#7A8CA0" font-size="9" text-anchor="middle" font-family="DM Sans">High</text>
+        <text x="5" y="35" fill="#7A8CA0" font-size="9" font-family="DM Sans">Open</text>
+        <line x1="30" y1="30" x2="42" y2="30" stroke="#7A8CA0" stroke-width="1" stroke-dasharray="3"/>
+        <text x="5" y="103" fill="#7A8CA0" font-size="9" font-family="DM Sans">Close</text>
+        <line x1="30" y1="100" x2="42" y2="100" stroke="#7A8CA0" stroke-width="1" stroke-dasharray="3"/>
+        <text x="60" y="137" fill="#7A8CA0" font-size="9" text-anchor="middle" font-family="DM Sans">Low</text>
+        <text x="60" y="67" fill="white" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="bold">BEAR</text>
+        <!-- Bullish candle -->
+        <line x1="160" y1="10" x2="160" y2="30" stroke="#00C853" stroke-width="2"/>
+        <rect x="142" y="30" width="36" height="70" fill="#00C853" rx="3"/>
+        <line x1="160" y1="100" x2="160" y2="125" stroke="#00C853" stroke-width="2"/>
+        <text x="160" y="8" fill="#7A8CA0" font-size="9" text-anchor="middle" font-family="DM Sans">High</text>
+        <text x="163" y="103" fill="#7A8CA0" font-size="9" font-family="DM Sans">Open</text>
+        <line x1="178" y1="100" x2="196" y2="100" stroke="#7A8CA0" stroke-width="1" stroke-dasharray="3"/>
+        <text x="163" y="35" fill="#7A8CA0" font-size="9" font-family="DM Sans">Close</text>
+        <line x1="178" y1="30" x2="196" y2="30" stroke="#7A8CA0" stroke-width="1" stroke-dasharray="3"/>
+        <text x="160" y="137" fill="#7A8CA0" font-size="9" text-anchor="middle" font-family="DM Sans">Low</text>
+        <text x="160" y="67" fill="#000" font-size="9" text-anchor="middle" font-family="DM Sans" font-weight="bold">BULL</text>
+      </svg>
+    </div>
+    <ul class="info-list">
+      <li><span class="bullet" style="background:rgba(0,200,83,0.2)">●</span><div><strong style="color:var(--green)">Green/White candle:</strong> Close price is HIGHER than open. Price went UP.</div></li>
+      <li><span class="bullet" style="background:rgba(255,61,87,0.2)">●</span><div><strong style="color:var(--red)">Red/Black candle:</strong> Close price is LOWER than open. Price went DOWN.</div></li>
+      <li><span class="bullet">|</span><div><strong style="color:var(--text)">Wicks/Shadows:</strong> Show the highest and lowest price reached during that period.</div></li>
+    </ul>
+  </div>
+
+  <div style="font-family:'Syne',sans-serif;font-size:15px;font-weight:700;margin-bottom:12px;margin-top:4px;">Key Patterns to Know</div>
+  <div class="candle-grid">
+
+    <!-- DOJI -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <line x1="30" y1="5" x2="30" y2="37" stroke="#7A8CA0" stroke-width="2"/>
+          <rect x="10" y="37" width="40" height="6" fill="#E4EAF4" rx="2"/>
+          <line x1="30" y1="43" x2="30" y2="75" stroke="#7A8CA0" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="candle-name">Doji</div>
+      <div class="candle-signal" style="color:var(--gold)">⚖️ Indecision</div>
+      <div class="candle-meaning">Open and close are almost equal. Market is undecided — a reversal may be coming.</div>
+    </div>
+
+    <!-- HAMMER -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <line x1="30" y1="5" x2="30" y2="10" stroke="#00C853" stroke-width="2"/>
+          <rect x="12" y="10" width="36" height="20" fill="#00C853" rx="3"/>
+          <line x1="30" y1="30" x2="30" y2="75" stroke="#00C853" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="candle-name">Hammer</div>
+      <div class="candle-signal" style="color:var(--green)">🔨 Bullish Reversal</div>
+      <div class="candle-meaning">Long lower wick after a downtrend. Buyers rejected lower prices — price may rise.</div>
+    </div>
+
+    <!-- SHOOTING STAR -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <line x1="30" y1="5" x2="30" y2="50" stroke="#FF3D57" stroke-width="2"/>
+          <rect x="12" y="50" width="36" height="20" fill="#FF3D57" rx="3"/>
+          <line x1="30" y1="70" x2="30" y2="75" stroke="#FF3D57" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="candle-name">Shooting Star</div>
+      <div class="candle-signal" style="color:var(--red)">⭐ Bearish Reversal</div>
+      <div class="candle-meaning">Long upper wick after an uptrend. Sellers pushed price back down — watch for a drop.</div>
+    </div>
+
+    <!-- BULLISH ENGULFING -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <rect x="22" y="20" width="16" height="30" fill="#FF3D57" rx="2"/>
+          <line x1="30" y1="10" x2="30" y2="20" stroke="#FF3D57" stroke-width="1.5"/>
+          <line x1="30" y1="50" x2="30" y2="58" stroke="#FF3D57" stroke-width="1.5"/>
+          <rect x="10" y="12" width="28" height="56" fill="#00C853" rx="3" opacity="0.9"/>
+          <line x1="24" y1="5" x2="24" y2="12" stroke="#00C853" stroke-width="1.5"/>
+          <line x1="24" y1="68" x2="24" y2="75" stroke="#00C853" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="candle-name">Bullish Engulf</div>
+      <div class="candle-signal" style="color:var(--green)">📈 Strong Buy Signal</div>
+      <div class="candle-meaning">A big green candle completely covers the previous red one. Strong reversal signal upward.</div>
+    </div>
+
+    <!-- BEARISH ENGULFING -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <rect x="22" y="20" width="16" height="30" fill="#00C853" rx="2"/>
+          <line x1="30" y1="10" x2="30" y2="20" stroke="#00C853" stroke-width="1.5"/>
+          <line x1="30" y1="50" x2="30" y2="58" stroke="#00C853" stroke-width="1.5"/>
+          <rect x="10" y="12" width="28" height="56" fill="#FF3D57" rx="3" opacity="0.9"/>
+          <line x1="24" y1="5" x2="24" y2="12" stroke="#FF3D57" stroke-width="1.5"/>
+          <line x1="24" y1="68" x2="24" y2="75" stroke="#FF3D57" stroke-width="1.5"/>
+        </svg>
+      </div>
+      <div class="candle-name">Bearish Engulf</div>
+      <div class="candle-signal" style="color:var(--red)">📉 Strong Sell Signal</div>
+      <div class="candle-meaning">A big red candle swallows the previous green one. Sellers have taken control — price may fall.</div>
+    </div>
+
+    <!-- PIN BAR -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <line x1="30" y1="5" x2="30" y2="18" stroke="#00C853" stroke-width="2"/>
+          <rect x="14" y="18" width="32" height="14" fill="#00C853" rx="3"/>
+          <line x1="30" y1="32" x2="30" y2="75" stroke="#00C853" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="candle-name">Pin Bar</div>
+      <div class="candle-signal" style="color:var(--green)">📌 Reversal Signal</div>
+      <div class="candle-meaning">Small body, very long wick. Price strongly rejected a level. High probability reversal setup.</div>
+    </div>
+
+    <!-- MARUBOZU -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <rect x="10" y="5" width="40" height="70" fill="#00C853" rx="4"/>
+        </svg>
+      </div>
+      <div class="candle-name">Marubozu</div>
+      <div class="candle-signal" style="color:var(--green)">💪 Strong Momentum</div>
+      <div class="candle-meaning">No wicks at all. Buyers (or sellers) dominated the entire session. Strong trend continuation expected.</div>
+    </div>
+
+    <!-- SPINNING TOP -->
+    <div class="candle-card">
+      <div class="candle-viz">
+        <svg width="60" height="80" viewBox="0 0 60 80" class="candle">
+          <line x1="30" y1="5" x2="30" y2="32" stroke="#7A8CA0" stroke-width="2"/>
+          <rect x="14" y="32" width="32" height="16" fill="#E4EAF4" rx="3"/>
+          <line x1="30" y1="48" x2="30" y2="75" stroke="#7A8CA0" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="candle-name">Spinning Top</div>
+      <div class="candle-signal" style="color:var(--gold)">🌀 Indecision</div>
+      <div class="candle-meaning">Small body, long wicks on both sides. Neither buyers nor sellers won. Possible trend pause.</div>
+    </div>
+
+  </div>
+
+  <div class="card" style="margin-top:14px;">
+    <div class="card-title"><span class="icon">💡</span> Pro Tips for Reading Candles</div>
+    <ul class="info-list">
+      <li><span class="bullet">✓</span><div>Always look at <strong style="color:var(--text)">context</strong> — a hammer after a big uptrend means much less than after a big downtrend.</div></li>
+      <li><span class="bullet">✓</span><div>Use <strong style="color:var(--text)">higher timeframes</strong> (4H, Daily) for more reliable signals. Avoid 1-minute for pattern analysis.</div></li>
+      <li><span class="bullet">✓</span><div>Patterns near <strong style="color:var(--text)">Support/Resistance levels</strong> are far more powerful than patterns in the middle of nowhere.</div></li>
+      <li><span class="bullet">✓</span><div>Wait for <strong style="color:var(--text)">confirmation</strong> — the NEXT candle closing in the expected direction before entering a trade.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- ECONOMIC CALENDAR -->
+<!-- ═══════════════════════════════════════ -->
+<section id="calendar" class="section">
+  <div class="sec-heading">Economic Calendar 📅</div>
+  <p class="sec-sub">News events move the market. Know what's coming before you trade.</p>
+
+  <div class="alert alert-danger">
+    <span class="al-icon">🚨</span>
+    <span><strong>Danger Zone:</strong> High-impact news (🔴) can move prices 50–200 pips in seconds. As a beginner, <strong>close your trades 30 minutes before</strong> major news releases or avoid trading entirely.</span>
+  </div>
+
+  <div class="card" style="margin-bottom:14px;">
+    <div style="display:flex;gap:16px;flex-wrap:wrap;">
+      <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;"><span class="impact-dot high"></span><span style="color:var(--muted)">High Impact — Avoid trading</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;"><span class="impact-dot medium"></span><span style="color:var(--muted)">Medium — Trade with caution</span></div>
+      <div style="display:flex;align-items:center;gap:6px;font-size:12.5px;"><span class="impact-dot low"></span><span style="color:var(--muted)">Low — Usually safe to trade</span></div>
+    </div>
+  </div>
+
+  <div class="cal-header" id="calHeader"></div>
+  <div id="calEvents"></div>
+
+  <div class="card" style="margin-top:4px;">
+    <div class="card-title"><span class="icon">📰</span> Most Important Events to Know</div>
+    <ul class="info-list">
+      <li><span class="bullet">1</span><div><strong style="color:var(--text)">NFP (Non-Farm Payrolls):</strong> US jobs report. Released first Friday of every month. Massive USD mover.</div></li>
+      <li><span class="bullet">2</span><div><strong style="color:var(--text)">FOMC (Fed Meeting):</strong> US interest rate decisions. Can move ALL USD pairs 100+ pips.</div></li>
+      <li><span class="bullet">3</span><div><strong style="color:var(--text)">CPI (Inflation):</strong> Consumer Price Index. Higher inflation = central bank may raise rates.</div></li>
+      <li><span class="bullet">4</span><div><strong style="color:var(--text)">GDP:</strong> Economic growth data. Strong GDP = stronger currency.</div></li>
+      <li><span class="bullet">5</span><div><strong style="color:var(--text)">BOE/ECB Rate Decisions:</strong> Bank of England & European Central Bank. Moves GBP and EUR hard.</div></li>
+    </ul>
+  </div>
+
+  <div class="naija-note">
+    <div class="flag">🇳🇬</div>
+    <h3>Free Live Calendar Resource</h3>
+    <p>For real-time economic calendar, visit <strong style="color:var(--green)">forexfactory.com/calendar</strong> on your browser. It's free and shows all upcoming events colour-coded by impact level. Check it every morning before you trade.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- 30-DAY ROADMAP -->
+<!-- ═══════════════════════════════════════ -->
+<section id="roadmap" class="section">
+  <div class="sec-heading">30-Day Roadmap 🗓️</div>
+  <p class="sec-sub">Follow this structured plan. Tick off each day as you complete it.</p>
+
+  <div class="roadmap-progress">
+    <div class="rp-top">
+      <span class="rp-label">Overall Progress</span>
+      <span class="rp-pct" id="rpPct">0%</span>
+    </div>
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" id="rpBar" style="width:0%"></div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);margin-top:5px;" id="rpDaysLeft">0 of 30 days completed</div>
+  </div>
+
+  <!-- WEEK 1 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek('w1')">
+      <div class="week-num w1">W1</div>
+      <div class="week-info">
+        <div class="week-title">Days 1–7: Learn the Foundations</div>
+        <div class="week-sub">Theory only. No trading yet.</div>
+      </div>
+      <span class="week-toggle" id="w1-toggle">▼</span>
+    </div>
+    <div class="week-body" id="w1-body">
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d1')">✓</div><div class="day-num">Day 1</div><div class="day-task"><strong>What is Forex?</strong> Read the Basics section. Watch Video 1.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d2')">✓</div><div class="day-num">Day 2</div><div class="day-task"><strong>Currency Pairs</strong> — Study the Pairs section. Learn major pairs by heart.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d3')">✓</div><div class="day-num">Day 3</div><div class="day-task"><strong>Pips & Lots</strong> — Understand pip value and lot sizes. Use the Simulator.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d4')">✓</div><div class="day-num">Day 4</div><div class="day-task"><strong>Candlestick Charts</strong> — Study all 8 patterns in the Candles section. Watch Video 3.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d5')">✓</div><div class="day-num">Day 5</div><div class="day-task"><strong>Trading Sessions</strong> — Learn the 4 sessions in WAT. Identify the best time for you to trade.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d6')">✓</div><div class="day-num">Day 6</div><div class="day-task"><strong>Economic Calendar</strong> — Visit ForexFactory.com. Study what NFP and FOMC mean.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d7')">✓</div><div class="day-num">Day 7</div><div class="day-task"><strong>Review Week 1</strong> — Take the Quiz. Score at least 4/5 before moving to Week 2.</div></div>
+    </div>
+  </div>
+
+  <!-- WEEK 2 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek('w2')">
+      <div class="week-num w2">W2</div>
+      <div class="week-info">
+        <div class="week-title">Days 8–14: Open Your Demo Account</div>
+        <div class="week-sub">Practice on a virtual account. Zero real money.</div>
+      </div>
+      <span class="week-toggle" id="w2-toggle">▼</span>
+    </div>
+    <div class="week-body" id="w2-body">
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d8')">✓</div><div class="day-num">Day 8</div><div class="day-task"><strong>Install MT4/MT5</strong> on your phone. Open a FREE demo account with XM or HFM.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d9')">✓</div><div class="day-num">Day 9</div><div class="day-task"><strong>Explore the Platform</strong> — Watch Video 7 (MT4 tutorial). Learn to place and close orders.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d10')">✓</div><div class="day-num">Day 10</div><div class="day-task"><strong>Learn Support & Resistance</strong> — Watch Video 4. Draw S&R levels on EUR/USD daily chart.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d11')">✓</div><div class="day-num">Day 11</div><div class="day-task"><strong>Risk Management</strong> — Read the Risk section carefully. Watch Video 5. This is critical.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d12')">✓</div><div class="day-num">Day 12</div><div class="day-task"><strong>Place Your First Demo Trade</strong> — EUR/USD. Set stop loss AND take profit. Record it in your journal.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d13')">✓</div><div class="day-num">Day 13</div><div class="day-task"><strong>Practice 5 More Demo Trades</strong> — Focus on only ONE pair (EUR/USD). Journal each one.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d14')">✓</div><div class="day-num">Day 14</div><div class="day-task"><strong>Review Your Trades</strong> — What worked? What didn't? Don't judge by profit/loss alone — judge by process.</div></div>
+    </div>
+  </div>
+
+  <!-- WEEK 3 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek('w3')">
+      <div class="week-num w3">W3</div>
+      <div class="week-info">
+        <div class="week-title">Days 15–21: Build a Strategy</div>
+        <div class="week-sub">Find one setup and master it.</div>
+      </div>
+      <span class="week-toggle" id="w3-toggle">▼</span>
+    </div>
+    <div class="week-body" id="w3-body">
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d15')">✓</div><div class="day-num">Day 15</div><div class="day-task"><strong>Choose One Strategy</strong> — S&R bounces, moving average crossover, or pin bar setups. Stick with ONE.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d16')">✓</div><div class="day-num">Day 16</div><div class="day-task"><strong>Backtest Your Strategy</strong> — Go back on the chart 30 days. Would your strategy have worked? Count wins vs losses.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d17')">✓</div><div class="day-num">Day 17</div><div class="day-task"><strong>Define Your Rules</strong> — Write out exactly WHEN to enter, where to put SL, where to take profit. No guessing.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d18')">✓</div><div class="day-num">Day 18</div><div class="day-task"><strong>Trade Your Strategy on Demo</strong> — Take 5 trades using ONLY your written rules. No impulse trades.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d19')">✓</div><div class="day-num">Day 19</div><div class="day-task"><strong>Study the Economic Calendar</strong> — Identify 2 high-impact events this week and note how price reacted.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d20')">✓</div><div class="day-num">Day 20</div><div class="day-task"><strong>Trading Psychology</strong> — Watch Video 6. Write down your biggest emotional weakness (FOMO? Impatience?).</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d21')">✓</div><div class="day-num">Day 21</div><div class="day-task"><strong>3-Week Review</strong> — Count total demo trades. What's your win rate? Aim for 40%+ with good RRR.</div></div>
+    </div>
+  </div>
+
+  <!-- WEEK 4 -->
+  <div class="week-card">
+    <div class="week-header" onclick="toggleWeek('w4')">
+      <div class="week-num w4">W4</div>
+      <div class="week-info">
+        <div class="week-title">Days 22–30: Prepare for Live Trading</div>
+        <div class="week-sub">Only proceed if demo is consistently profitable.</div>
+      </div>
+      <span class="week-toggle" id="w4-toggle">▼</span>
+    </div>
+    <div class="week-body" id="w4-body">
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d22')">✓</div><div class="day-num">Day 22</div><div class="day-task"><strong>Choose a Regulated Broker</strong> — Read the Brokers section. Choose one with NGN deposits. Don't rush.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d23')">✓</div><div class="day-num">Day 23</div><div class="day-task"><strong>Complete KYC Verification</strong> — Submit your ID documents. This is required for withdrawal later.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d24')">✓</div><div class="day-num">Day 24</div><div class="day-task"><strong>Continue Demo Trading</strong> — 5 more trades. Only move to live if you are profitable on demo.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d25')">✓</div><div class="day-num">Day 25</div><div class="day-task"><strong>Fund Your Live Account</strong> — Start with an amount you can afford to lose (₦20,000–₦50,000 max). Use micro lots (0.01).</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d26')">✓</div><div class="day-num">Day 26</div><div class="day-task"><strong>Place Your FIRST Live Trade</strong> — Smallest possible size. The goal is execution, not profit. Journal everything.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d27')">✓</div><div class="day-num">Day 27</div><div class="day-task"><strong>Set Monthly Goals</strong> — Realistic: aim for 3–5% monthly. NOT 50%. Slow and steady builds accounts.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d28')">✓</div><div class="day-num">Day 28</div><div class="day-task"><strong>Create Your Trading Schedule</strong> — What days and hours will you trade? Stick to it. Discipline = profit.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d29')">✓</div><div class="day-num">Day 29</div><div class="day-task"><strong>Identify a Learning Community</strong> — Find a legit Forex forum or Discord. Avoid paid signal groups.</div></div>
+      <div class="day-item"><div class="day-check" onclick="toggleDay(this,'d30')">✓</div><div class="day-num">Day 30</div><div class="day-task">🎉 <strong>Day 30 Celebration!</strong> Review your entire journey. You are no longer a beginner. Keep learning!</div></div>
+    </div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ Only move to live trading after being consistently profitable on demo for at least 2–4 weeks. Rushing is the #1 reason beginners lose money.
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- PAIRS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="pairs" class="section">
+  <div class="sec-heading">Currency Pairs 💱</div>
+  <p class="sec-sub">Always traded in pairs — base currency vs quote currency.</p>
+  <div class="card">
+    <div class="card-title"><span class="icon">📌</span> Reading a Currency Pair</div>
+    <div style="text-align:center;margin:14px 0;">
+      <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;letter-spacing:2px;">
+        <span style="color:var(--green)">EUR</span><span style="color:var(--muted)">/</span><span style="color:var(--gold)">USD</span> <span style="color:var(--text);font-size:20px;">= 1.0845</span>
+      </div>
+      <div style="font-size:12px;color:var(--muted);margin-top:7px;"><span style="color:var(--green)">Base (you buy/sell this)</span> → <span style="color:var(--gold)">Quote (price in this)</span></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:4px;">1 Euro costs 1.0845 US Dollars</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">⭐</span> Major Pairs — Best for Beginners</div>
+    <table class="pair-table">
+      <thead><tr><th>Pair</th><th>Type</th><th>Spread</th></tr></thead>
+      <tbody>
+        <tr><td><div class="pair-name">EUR/USD</div><div class="pair-desc">Euro / US Dollar</div></td><td><span class="badge badge-green">Most Traded</span></td><td style="color:var(--green)">Very Low</td></tr>
+        <tr><td><div class="pair-name">GBP/USD</div><div class="pair-desc">Pound / Dollar</div></td><td><span class="badge badge-green">Popular</span></td><td style="color:var(--green)">Low</td></tr>
+        <tr><td><div class="pair-name">USD/JPY</div><div class="pair-desc">Dollar / Yen</div></td><td><span class="badge badge-green">Popular</span></td><td style="color:var(--green)">Low</td></tr>
+        <tr><td><div class="pair-name">USD/CHF</div><div class="pair-desc">Dollar / Franc</div></td><td><span class="badge badge-gold">Medium</span></td><td style="color:var(--gold)">Medium</td></tr>
+        <tr><td><div class="pair-name">USD/NGN</div><div class="pair-desc">Dollar / Naira</div></td><td><span class="badge badge-red">Exotic</span></td><td style="color:var(--red)">High</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🔢</span> What is a Pip?</div>
+    <p>A <strong style="color:var(--text)">pip</strong> = smallest price move. For most pairs, 1 pip = 0.0001. EUR/USD moving from 1.0845 → 1.0850 = <strong style="color:var(--green)">+5 pips</strong>.</p>
+    <div style="margin-top:11px;padding:11px;background:var(--dark3);border-radius:10px;font-size:13px;color:var(--muted);">💰 On a 0.1 mini lot, each pip ≈ $1. On a 1.0 standard lot, each pip ≈ $10.</div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- HOW TO TRADE -->
+<!-- ═══════════════════════════════════════ -->
+<section id="howto" class="section">
+  <div class="sec-heading">How to Start Trading 🚀</div>
+  <p class="sec-sub">Your step-by-step path from zero to first trade.</p>
+  <div class="step-card"><div class="step-num">1</div><div class="step-body"><h3>Open a Demo Account</h3><p>Practice with virtual funds — no real money. Spend at least 3 months on demo. XM and HFM offer free $10,000 demo accounts accessible in Nigeria.</p></div></div>
+  <div class="step-card"><div class="step-num">2</div><div class="step-body"><h3>Download MT4 or MT5</h3><p>MetaTrader 4 is free, available on Android/iOS, and supported by almost every broker. Watch the MT4 tutorial video in the Video Academy section.</p></div></div>
+  <div class="step-card"><div class="step-num">3</div><div class="step-body"><h3>Read Candlestick Charts</h3><p>Use the Candlestick section to learn all 8 patterns. Green = bullish, Red = bearish. Master these before anything else.</p></div></div>
+  <div class="step-card"><div class="step-num">4</div><div class="step-body"><h3>Learn One Strategy</h3><p>Don't chase many strategies. Start with Support & Resistance — price bounces at key levels. Watch Video 4 in the academy.</p></div></div>
+  <div class="step-card"><div class="step-num">5</div><div class="step-body"><h3>Place Your First Trade</h3><p>MT4: tap <em>New Order</em> → choose pair → lot size (start 0.01) → set Stop Loss → set Take Profit → Buy or Sell.</p></div></div>
+  <div class="step-card"><div class="step-num">6</div><div class="step-body"><h3>Keep a Trading Journal</h3><p>Record every trade: why you entered, what happened, what you learned. Journaling traders improve 3× faster.</p></div></div>
+  <div class="card" style="margin-top:4px;">
+    <div class="card-title"><span class="icon">📉</span> Trading Style Options</div>
+    <ul class="info-list">
+      <li><span class="bullet">▶</span><div><strong style="color:var(--text)">Scalping:</strong> 1–15 min charts. Many small trades. Fast and stressful.</div></li>
+      <li><span class="bullet">▶</span><div><strong style="color:var(--text)">Day Trading:</strong> Open and close same day. No overnight risk.</div></li>
+      <li><span class="bullet">▶</span><div><strong style="color:var(--text)">Swing Trading:</strong> Hold days to weeks. ✅ Best for beginners with jobs.</div></li>
+      <li><span class="bullet">▶</span><div><strong style="color:var(--text)">Position Trading:</strong> Weeks to months. Needs patience and larger capital.</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- RISK -->
+<!-- ═══════════════════════════════════════ -->
+<section id="risk" class="section">
+  <div class="sec-heading">Risk Management 🛡️</div>
+  <p class="sec-sub">The #1 skill. Pros survive by managing risk — not by winning every trade.</p>
+  <div class="alert alert-danger"><span class="al-icon">🚨</span><span><strong>Golden Rule:</strong> Never risk more than 1–2% of your account per trade. $500 account → max $5–$10 risk per trade.</span></div>
+  <div class="card card-accent">
+    <div class="card-title"><span class="icon">🛑</span> Stop Loss — Non-Negotiable</div>
+    <p>A Stop Loss automatically closes your trade at a set loss. <strong style="color:var(--green)">ALWAYS set one. No exceptions.</strong></p>
+    <div style="margin-top:11px;padding:11px;background:var(--dark3);border-radius:10px;font-size:13px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="color:var(--muted)">Entry:</span><span>1.0845</span></div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="color:var(--muted)">Stop Loss:</span><span style="color:var(--red)">1.0820 (-25 pips)</span></div>
+      <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted)">Take Profit:</span><span style="color:var(--green)">1.0920 (+75 pips)</span></div>
+    </div>
+  </div>
+  <div class="card card-accent">
+    <div class="card-title"><span class="icon">🎯</span> Risk-to-Reward (RRR)</div>
+    <p style="margin-bottom:11px">Minimum 1:2 — potential profit must be at least 2× your risk. Win 40% of trades and still profit!</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:rgba(255,61,87,0.1);border-radius:10px;padding:11px;text-align:center;"><div style="font-size:11px;color:var(--muted);margin-bottom:3px;">MAX RISK</div><div style="font-family:'Syne',sans-serif;font-weight:800;color:var(--red);font-size:20px;">$10</div></div>
+      <div style="background:rgba(0,200,83,0.1);border-radius:10px;padding:11px;text-align:center;"><div style="font-size:11px;color:var(--muted);margin-bottom:3px;">MIN REWARD</div><div style="font-family:'Syne',sans-serif;font-weight:800;color:var(--green);font-size:20px;">$20+</div></div>
+    </div>
+  </div>
+  <div class="card card-accent">
+    <div class="card-title"><span class="icon">🧠</span> Trading Psychology Rules</div>
+    <ul class="info-list">
+      <li><span class="bullet">✓</span><div><strong style="color:var(--text)">Never revenge trade</strong> after a loss. Walk away.</div></li>
+      <li><span class="bullet">✓</span><div><strong style="color:var(--text)">Never move your stop loss</strong> further away from entry.</div></li>
+      <li><span class="bullet">✓</span><div><strong style="color:var(--text)">No FOMO.</strong> If you missed a move, the next one is coming.</div></li>
+      <li><span class="bullet">✓</span><div><strong style="color:var(--text)">No emotion.</strong> Follow your rules every time — no exceptions.</div></li>
+      <li><span class="bullet">✓</span><div><strong style="color:var(--text)">Only trade money you can lose</strong> without affecting your life.</div></li>
+    </ul>
+  </div>
+  <div class="naija-note"><div class="flag">🇳🇬</div><h3>Naija Warning 🚨</h3><p>Avoid "Forex signal sellers" on Instagram and WhatsApp. Anyone guaranteeing profits is a scammer. Build your own skills — no shortcut exists.</p></div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- SIMULATOR -->
+<!-- ═══════════════════════════════════════ -->
+<section id="simulator" class="section">
+  <div class="sec-heading">Trade Simulator 🧮</div>
+  <p class="sec-sub">Calculate trade outcomes before touching real money.</p>
+  <div class="card">
+    <div class="card-title"><span class="icon">💰</span> Profit/Loss Calculator</div>
+    <div class="sim-grid">
+      <div class="sim-input-wrap"><label class="sim-input-label">Pair</label><select class="sim-select" id="simPair"><option>EUR/USD</option><option>GBP/USD</option><option>USD/JPY</option><option>USD/NGN</option></select></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Direction</label><select class="sim-select" id="simDir"><option value="buy">📈 BUY</option><option value="sell">📉 SELL</option></select></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Entry Price</label><input class="sim-input" type="number" id="simEntry" value="1.0845" step="0.0001"></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Exit Price</label><input class="sim-input" type="number" id="simExit" value="1.0920" step="0.0001"></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Lot Size</label><select class="sim-select" id="simLot"><option value="0.01">0.01 Micro</option><option value="0.1" selected>0.1 Mini</option><option value="1">1.0 Standard</option></select></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Account ($)</label><input class="sim-input" type="number" id="simAccount" value="500"></div>
+    </div>
+    <button class="btn-green" onclick="calcSim()">Calculate Trade →</button>
+  </div>
+  <div id="simResult" style="display:none;">
+    <div class="sim-grid">
+      <div class="sim-box"><div class="sim-label">Pips</div><div class="sim-value neutral" id="resoPips">0</div></div>
+      <div class="sim-box"><div class="sim-label">P&L (USD)</div><div class="sim-value" id="resoPnl">$0</div></div>
+      <div class="sim-box"><div class="sim-label">P&L (₦ Naira)</div><div class="sim-value" id="resoNgn">₦0</div></div>
+      <div class="sim-box"><div class="sim-label">% of Account</div><div class="sim-value" id="resoPercent">0%</div></div>
+    </div>
+    <div id="simAdvice" class="alert"></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">📐</span> Position Size Calculator</div>
+    <p style="margin-bottom:13px;font-size:13.5px;">Find the right lot size to stay within your risk rules.</p>
+    <div class="sim-grid">
+      <div class="sim-input-wrap"><label class="sim-input-label">Balance ($)</label><input class="sim-input" type="number" id="psBalance" value="500"></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Risk %</label><input class="sim-input" type="number" id="psRisk" value="2" step="0.5"></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Stop Loss (pips)</label><input class="sim-input" type="number" id="psSL" value="20"></div>
+      <div class="sim-input-wrap"><label class="sim-input-label">Pip Value ($)</label><input class="sim-input" type="number" id="psPipVal" value="1" step="0.1"></div>
+    </div>
+    <button class="btn-green" onclick="calcPS()">Calculate Position Size →</button>
+    <div id="psResult" style="display:none;margin-top:13px;">
+      <div class="sim-box"><div class="sim-label">Recommended Lot Size</div><div class="sim-value profit" id="psLotResult">0.00</div></div>
+      <div style="font-size:13px;color:var(--muted);margin-top:7px;" id="psExplain"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- BROKERS -->
+<!-- ═══════════════════════════════════════ -->
+<section id="brokers" class="section">
+  <div class="sec-heading">Choosing a Broker 🏦</div>
+  <p class="sec-sub">For Nigerians, your broker choice matters enormously.</p>
+  <div class="alert alert-warn"><span class="al-icon">🔎</span><span><strong>Always verify regulation:</strong> FCA (UK), ASIC (Australia), or CySEC (Cyprus). Never deposit with unregulated brokers.</span></div>
+  <div class="broker-card"><div class="broker-logo">🟡</div><div><div class="broker-name">HFM (HotForex)</div><div class="broker-info">Very popular in Nigeria. Accepts NGN. CySEC regulated.</div><div class="tags"><span class="badge badge-green">NGN Deposits</span><span class="badge badge-green">MT4/MT5</span><span class="badge badge-gold">CySEC</span></div></div></div>
+  <div class="broker-card"><div class="broker-logo">🔵</div><div><div class="broker-name">XM Group</div><div class="broker-info">Low minimum deposit ($5). No requotes. CySEC & ASIC regulated.</div><div class="tags"><span class="badge badge-green">$5 Min</span><span class="badge badge-green">MT4/MT5</span><span class="badge badge-gold">ASIC</span></div></div></div>
+  <div class="broker-card"><div class="broker-logo">🟠</div><div><div class="broker-name">Exness</div><div class="broker-info">Instant withdrawals, very low spreads. Popular with African traders.</div><div class="tags"><span class="badge badge-green">Instant Withdrawal</span><span class="badge badge-gold">FCA</span></div></div></div>
+  <div class="broker-card"><div class="broker-logo">🟢</div><div><div class="broker-name">OctaFX</div><div class="broker-info">Commission-free, great for beginners. Accepts NGN deposits.</div><div class="tags"><span class="badge badge-green">NGN Deposits</span><span class="badge badge-green">Beginner-Friendly</span></div></div></div>
+  <div class="alert alert-danger" style="margin-top:4px;"><span class="al-icon">❌</span><span><strong>Red flags:</strong> Guaranteed profits, pressure to deposit large sums, unregistered brokers, "managed accounts" from strangers on social media.</span></div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- GLOSSARY -->
+<!-- ═══════════════════════════════════════ -->
+<section id="glossary" class="section">
+  <div class="sec-heading">Forex Glossary 📖</div>
+  <p class="sec-sub">Master the language of the market.</p>
+  <div class="card">
+    <div class="gloss-item"><div class="gloss-term">Pip</div><div class="gloss-def">Smallest standard price move. For most pairs = 0.0001. EUR/USD from 1.0845 → 1.0846 = 1 pip.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Lot</div><div class="gloss-def">Standard trade unit. 1 lot = 100,000 units. Mini = 10,000 (0.1). Micro = 1,000 (0.01).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Leverage</div><div class="gloss-def">Borrowing power from broker. 1:100 = $1 controls $100. Amplifies gains AND losses equally.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Margin</div><div class="gloss-def">Deposit required to open a leveraged position. Returned when trade closes (not a fee).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Spread</div><div class="gloss-def">Difference between Bid and Ask. The broker's primary profit. Lower is always better for you.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Stop Loss (SL)</div><div class="gloss-def">Order that automatically closes a losing trade at a pre-set level. Protects your account.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Take Profit (TP)</div><div class="gloss-def">Order that automatically closes at your profit target. Locks in gains without watching the screen.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Candlestick</div><div class="gloss-def">Chart element showing Open, High, Low, Close for a period. Green = price up. Red = price down.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Support / Resistance</div><div class="gloss-def">Price levels where the market historically bounces (support) or reverses (resistance).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Bull / Bear</div><div class="gloss-def">Bull = expecting prices to rise. Bear = expecting prices to fall.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Margin Call</div><div class="gloss-def">When losses eat your margin, broker closes your trades. Avoid by using proper position sizing.</div></div>
+    <div class="gloss-item"><div class="gloss-term">RSI</div><div class="gloss-def">Relative Strength Index. Above 70 = overbought (may fall). Below 30 = oversold (may rise).</div></div>
+    <div class="gloss-item"><div class="gloss-term">Moving Average (MA)</div><div class="gloss-def">Average price over N periods. Helps identify trend direction and entry/exit signals.</div></div>
+    <div class="gloss-item"><div class="gloss-term">NFP</div><div class="gloss-def">Non-Farm Payrolls. US jobs report. Released first Friday each month. Massive market mover.</div></div>
+    <div class="gloss-item"><div class="gloss-term">FOMC</div><div class="gloss-def">Federal Open Market Committee. Sets US interest rates. Biggest event in global Forex.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Swap / Rollover</div><div class="gloss-def">Interest paid or received for holding trades overnight. Can be positive or negative.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Volatility</div><div class="gloss-def">How much price moves. High volatility = big swings. Exciting but dangerous for beginners.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Risk-to-Reward</div><div class="gloss-def">Ratio of potential loss vs potential gain. Minimum 1:2 — risk $10 to make $20.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Backtest</div><div class="gloss-def">Testing a strategy on historical chart data to see if it would have worked in the past.</div></div>
+    <div class="gloss-item"><div class="gloss-term">Fundamental Analysis</div><div class="gloss-def">Trading based on economic data — interest rates, inflation (CPI), GDP, employment.</div></div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ -->
+<!-- QUIZ -->
+<!-- ═══════════════════════════════════════ -->
+<section id="quiz" class="section">
+  <div class="sec-heading">Knowledge Quiz 🧠</div>
+  <p class="sec-sub">Test yourself. Score 5/5 before risking any real money.</p>
+  <div style="margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+      <span style="font-size:13px;color:var(--muted);">Progress</span>
+      <span style="font-family:'Syne',sans-serif;font-weight:700;color:var(--green);" id="quizScore">0 / 5</span>
+    </div>
+    <div class="progress-bar-wrap"><div class="progress-bar" id="quizProgress" style="width:0%"></div></div>
+  </div>
+  <div class="quiz-card" id="q1"><div class="quiz-q">1. What does it mean to "go long" on EUR/USD?</div><div class="quiz-options"><button class="quiz-opt" onclick="answer(this,'q1',false,'Going long means BUYING — you expect EUR/USD to RISE. Going short is when you expect it to fall.')">You expect EUR/USD to fall</button><button class="quiz-opt" onclick="answer(this,'q1',true,'Correct! Going long (buying) means you expect the Euro to strengthen against the Dollar.')">You buy EUR/USD expecting it to rise ✓</button><button class="quiz-opt" onclick="answer(this,'q1',false,'Holding overnight is unrelated to going long or short.')">You hold the trade overnight</button></div><div class="quiz-feedback" id="q1-fb"></div></div>
+  <div class="quiz-card" id="q2"><div class="quiz-q">2. What is the maximum % of your account you should risk on one trade?</div><div class="quiz-options"><button class="quiz-opt" onclick="answer(this,'q2',false,'10% is way too much. A few losses would destroy your account quickly.')">10%</button><button class="quiz-opt" onclick="answer(this,'q2',false,'50%?! One losing trade cuts your account in half. Never do this.')">50%</button><button class="quiz-opt" onclick="answer(this,'q2',true,'Correct! The golden rule: never risk more than 1–2% per trade. It keeps you in the game.')">1–2% ✓</button></div><div class="quiz-feedback" id="q2-fb"></div></div>
+  <div class="quiz-card" id="q3"><div class="quiz-q">3. EUR/USD moves from 1.0845 to 1.0875. How many pips?</div><div class="quiz-options"><button class="quiz-opt" onclick="answer(this,'q3',false,'Not quite. 0.0030 = 30 pips, not 3. Remember: 1 pip = 0.0001.')">3 pips</button><button class="quiz-opt" onclick="answer(this,'q3',true,'Correct! 1.0875 − 1.0845 = 0.0030 = 30 pips.')">30 pips ✓</button><button class="quiz-opt" onclick="answer(this,'q3',false,'300 pips would be 0.0300 — a massive move. The difference here is only 0.0030 = 30 pips.')">300 pips</button></div><div class="quiz-feedback" id="q3-fb"></div></div>
+  <div class="quiz-card" id="q4"><div class="quiz-q">4. What does a Hammer candlestick pattern signal?</div><div class="quiz-options"><button class="quiz-opt" onclick="answer(this,'q4',false,'A Shooting Star (long upper wick) signals a bearish reversal. A Hammer has a long LOWER wick.')">A bearish (downward) reversal</button><button class="quiz-opt" onclick="answer(this,'q4',true,'Correct! A Hammer after a downtrend signals buyers rejecting lower prices — bullish reversal potential.')">A potential bullish (upward) reversal ✓</button><button class="quiz-opt" onclick="answer(this,'q4',false,'A Hammer indicates a reversal, not continuation. The long wick shows sellers tried but failed.')">The trend will continue downward</button></div><div class="quiz-feedback" id="q4-fb"></div></div>
+  <div class="quiz-card" id="q5"><div class="quiz-q">5. Which economic event causes the MOST volatility in USD pairs?</div><div class="quiz-options"><button class="quiz-opt" onclick="answer(this,'q5',false,'GDP is important but NFP is released monthly and has more immediate short-term impact on USD pairs.')">GDP Report</button><button class="quiz-opt" onclick="answer(this,'q5',false,'Retail Sales data moves markets, but NFP and FOMC are consistently the bigger events.')">US Retail Sales</button><button class="quiz-opt" onclick="answer(this,'q5',true,'Correct! NFP (Non-Farm Payrolls) released the first Friday each month is the biggest USD mover. Always avoid trading 30 min before it.')">NFP / FOMC Decisions ✓</button></div><div class="quiz-feedback" id="q5-fb"></div></div>
+  <div id="quizComplete" style="display:none;">
+    <div class="card" style="text-align:center;border-color:var(--green);">
+      <div style="font-size:44px;margin-bottom:8px;" id="quizEmoji">🎉</div>
+      <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:5px;" id="quizCompleteText">Quiz Complete!</div>
+      <div style="color:var(--muted);font-size:14px;margin-bottom:16px;" id="quizCompleteMsg"></div>
+      <button class="btn-green" onclick="resetQuiz()">Retake Quiz</button>
+    </div>
+  </div>
+  <div class="disclaimer">⚠️ This app is for educational purposes only. Forex trading carries significant risk. Never invest money you cannot afford to lose. Seek professional financial advice.</div>
+</section>
+
+</main>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="bnav-btn active" id="bn-basics" onclick="showSection('basics',null,'bn-basics')"><span class="bnav-icon">📚</span>Basics</button>
+  <button class="bnav-btn" id="bn-videos" onclick="showSection('videos',null,'bn-videos')"><span class="bnav-icon">📹</span>Videos</button>
+  <button class="bnav-btn" id="bn-candles" onclick="showSection('candles',null,'bn-candles')"><span class="bnav-icon">🕯️</span>Candles</button>
+  <button class="bnav-btn" id="bn-roadmap" onclick="showSection('roadmap',null,'bn-roadmap')"><span class="bnav-icon">🗓️</span>Roadmap</button>
+  <button class="bnav-btn" id="bn-simulator" onclick="showSection('simulator',null,'bn-simulator')"><span class="bnav-icon">🧮</span>Calc</button>
+</div>
+
+<script>
+// ── SECTION NAV ──
+function showSection(id, tabEl, bnId) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (tabEl) { document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active')); tabEl.classList.add('active'); }
+  if (bnId) { document.querySelectorAll('.bnav-btn').forEach(b => b.classList.remove('active')); const bn = document.getElementById(bnId); if(bn) bn.classList.add('active'); }
+  // sync tab highlight for bottom nav
+  const tabMap = {basics:0,videos:1,candles:2,calendar:3,roadmap:4,pairs:5,howto:6,risk:7,simulator:8,brokers:9,glossary:10,quiz:11};
+  if (!tabEl) { const tabs = document.querySelectorAll('.tab-btn'); if(tabs[tabMap[id]]) { tabs.forEach(b=>b.classList.remove('active')); tabs[tabMap[id]].classList.add('active'); } }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// ── VIDEO PLAYER ──
+function loadVideo(thumb, videoId) {
+  const iframe = thumb.querySelector('.video-embed');
+  const playBtn = thumb.querySelector('.play-btn');
+  const img = thumb.querySelector('img');
+  iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
+  iframe.style.display = 'block';
+  if(playBtn) playBtn.style.display = 'none';
+  if(img) img.style.display = 'none';
+  thumb.style.cursor = 'default';
+  thumb.onclick = null;
+}
+
+// ── ECONOMIC CALENDAR ──
+const calData = {
+  Mon: [
+    {time:'09:00',country:'🇺🇸 USD',name:'ISM Manufacturing PMI',impact:'high',prev:'47.8',forecast:'48.5',actual:'—'},
+    {time:'10:30',country:'🇬🇧 GBP',name:'UK Retail Sales m/m',impact:'medium',prev:'-0.3%',forecast:'0.2%',actual:'—'},
+    {time:'15:00',country:'🇪🇺 EUR',name:'German Trade Balance',impact:'low',prev:'22.4B',forecast:'21.8B',actual:'—'},
+  ],
+  Tue: [
+    {time:'08:00',country:'🇬🇧 GBP',name:'CPI y/y (Inflation)',impact:'high',prev:'3.2%',forecast:'2.9%',actual:'—'},
+    {time:'13:30',country:'🇺🇸 USD',name:'PPI m/m (Producer Prices)',impact:'medium',prev:'0.3%',forecast:'0.2%',actual:'—'},
+    {time:'15:00',country:'🇺🇸 USD',name:'JOLTS Job Openings',impact:'medium',prev:'8.86M',forecast:'8.70M',actual:'—'},
+  ],
+  Wed: [
+    {time:'13:30',country:'🇺🇸 USD',name:'CPI y/y (US Inflation) 🔴',impact:'high',prev:'3.1%',forecast:'3.0%',actual:'—'},
+    {time:'13:30',country:'🇺🇸 USD',name:'Core CPI m/m',impact:'high',prev:'0.4%',forecast:'0.3%',actual:'—'},
+    {time:'19:00',country:'🇺🇸 USD',name:'FOMC Meeting Minutes',impact:'high',prev:'—',forecast:'—',actual:'—'},
+  ],
+  Thu: [
+    {time:'12:45',country:'🇪🇺 EUR',name:'ECB Interest Rate Decision',impact:'high',prev:'4.50%',forecast:'4.25%',actual:'—'},
+    {time:'13:30',country:'🇺🇸 USD',name:'Weekly Jobless Claims',impact:'medium',prev:'218K',forecast:'215K',actual:'—'},
+    {time:'13:30',country:'🇨🇦 CAD',name:'Canada CPI y/y',impact:'medium',prev:'3.4%',forecast:'3.2%',actual:'—'},
+  ],
+  Fri: [
+    {time:'13:30',country:'🇺🇸 USD',name:'🚨 NFP Non-Farm Payrolls',impact:'high',prev:'275K',forecast:'215K',actual:'—'},
+    {time:'13:30',country:'🇺🇸 USD',name:'Unemployment Rate',impact:'high',prev:'3.7%',forecast:'3.7%',actual:'—'},
+    {time:'15:00',country:'🇺🇸 USD',name:'Consumer Sentiment',impact:'low',prev:'79.4',forecast:'80.0',actual:'—'},
+  ]
+};
+
+const days = ['Mon','Tue','Wed','Thu','Fri'];
+const calHeader = document.getElementById('calHeader');
+const calEvents = document.getElementById('calEvents');
+
+function renderCalendar(day) {
+  calHeader.innerHTML = '';
+  days.forEach(d => {
+    const btn = document.createElement('button');
+    btn.className = 'cal-day-btn' + (d===day?' active':'');
+    btn.textContent = d;
+    btn.onclick = () => renderCalendar(d);
+    calHeader.appendChild(btn);
+  });
+  calEvents.innerHTML = '';
+  (calData[day]||[]).forEach(ev => {
+    const impactDots = ['high','medium','low'].map(l => `<span class="impact-dot ${l===ev.impact?l:'off'}"></span>`).join('');
+    const div = document.createElement('div');
+    div.className = 'event-card';
+    div.innerHTML = `
+      <div class="event-time">${ev.time}<br><span style="font-size:10px;color:var(--muted)">WAT</span></div>
+      <div class="event-body">
+        <div class="event-name">${ev.name}</div>
+        <div class="event-country">${ev.country}</div>
+        <div class="event-impact">${impactDots}<span style="font-size:11px;color:var(--muted);margin-left:4px;">${ev.impact.charAt(0).toUpperCase()+ev.impact.slice(1)} Impact</span></div>
+        <div class="event-vals">
+          <div class="event-val-item"><div class="event-val-label">Previous</div><div class="event-val-num">${ev.prev}</div></div>
+          <div class="event-val-item"><div class="event-val-label">Forecast</div><div class="event-val-num" style="color:var(--gold)">${ev.forecast}</div></div>
+          <div class="event-val-item"><div class="event-val-label">Actual</div><div class="event-val-num ${ev.actual!=='—'?'positive':''}">${ev.actual}</div></div>
+        </div>
+      </div>`;
+    calEvents.appendChild(div);
+  });
+}
+renderCalendar('Mon');
+
+// ── 30-DAY ROADMAP ──
+const dayStates = {};
+function toggleWeek(wId) {
+  const body = document.getElementById(wId+'-body');
+  const toggle = document.getElementById(wId+'-toggle');
+  body.classList.toggle('open');
+  toggle.classList.toggle('open');
+}
+function toggleDay(el, dId) {
+  dayStates[dId] = !dayStates[dId];
+  if(dayStates[dId]) { el.classList.add('done'); el.textContent='✓'; }
+  else { el.classList.remove('done'); el.textContent='✓'; }
+  updateRoadmapProgress();
+}
+function updateRoadmapProgress() {
+  const total = 30;
+  const done = Object.values(dayStates).filter(Boolean).length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('rpBar').style.width = pct+'%';
+  document.getElementById('rpPct').textContent = pct+'%';
+  document.getElementById('rpDaysLeft').textContent = done+' of '+total+' days completed';
+}
+
+// ── SIMULATOR ──
+function calcSim() {
+  const entry=parseFloat(document.getElementById('simEntry').value);
+  const exit=parseFloat(document.getElementById('simExit').value);
+  const lot=parseFloat(document.getElementById('simLot').value);
+  const dir=document.getElementById('simDir').value;
+  const account=parseFloat(document.getElementById('simAccount').value);
+  if(isNaN(entry)||isNaN(exit)||isNaN(lot)||isNaN(account))return;
+  const diff=exit-entry;
+  const dirMul=dir==='buy'?1:-1;
+  const pips=Math.round(diff*10000*dirMul);
+  const pipVal=lot*10;
+  const pnlUsd=pips*pipVal;
+  const pnlNgn=pnlUsd*1590;
+  const pct=(pnlUsd/account)*100;
+  document.getElementById('resoPips').textContent=(pips>=0?'+':'')+pips+' pips';
+  document.getElementById('resoPnl').textContent=(pnlUsd>=0?'+$':'-$')+Math.abs(pnlUsd).toFixed(2);
+  document.getElementById('resoNgn').textContent=(pnlNgn>=0?'+₦':'-₦')+Math.abs(pnlNgn).toLocaleString('en-NG',{maximumFractionDigits:0});
+  document.getElementById('resoPercent').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'%';
+  document.getElementById('resoPnl').className='sim-value '+(pnlUsd>=0?'profit':'loss');
+  document.getElementById('resoNgn').className='sim-value '+(pnlNgn>=0?'profit':'loss');
+  document.getElementById('resoPercent').className='sim-value '+(pct>=0?'profit':'loss');
+  const absPct=Math.abs(pct);
+  const adv=document.getElementById('simAdvice');
+  adv.className='alert show '+(pnlUsd>=0?'alert-info':'alert-danger');
+  let msg='';
+  if(pnlUsd>=0){msg=`✅ Profitable trade of +${absPct.toFixed(2)}% of your account. `; msg+=absPct<=2?'Excellent — well within the 2% risk rule!':'Consider reducing lot size to stay under the 2% rule.';}
+  else{msg=`❌ This trade loses ${absPct.toFixed(2)}% of your account. `;msg+=absPct>2?'⚠️ Exceeds the 2% rule! Reduce lot size or tighten your stop loss.':'Within acceptable limits — but always set a Stop Loss before entering.';}
+  adv.textContent=msg;
+  document.getElementById('simResult').style.display='block';
+}
+function calcPS() {
+  const bal=parseFloat(document.getElementById('psBalance').value);
+  const risk=parseFloat(document.getElementById('psRisk').value);
+  const sl=parseFloat(document.getElementById('psSL').value);
+  const pv=parseFloat(document.getElementById('psPipVal').value);
+  const rAmt=(bal*risk)/100;
+  const lot=Math.floor((rAmt/(sl*pv*10))*100)/100;
+  document.getElementById('psLotResult').textContent=lot.toFixed(2)+' lots';
+  document.getElementById('psExplain').textContent=`Risking $${rAmt.toFixed(2)} (${risk}% of $${bal}) with a ${sl}-pip SL at $${pv}/pip → trade ${lot.toFixed(2)} lots.`;
+  document.getElementById('psResult').style.display='block';
+}
+
+// ── QUIZ ──
+let quizDone={q1:false,q2:false,q3:false,q4:false,q5:false};
+let score=0;
+function answer(btn,qId,isCorrect,explanation){
+  if(quizDone[qId])return;
+  quizDone[qId]=true;
+  btn.closest('.quiz-card').querySelectorAll('.quiz-opt').forEach(o=>o.style.pointerEvents='none');
+  const fb=document.getElementById(qId+'-fb');
+  if(isCorrect){btn.classList.add('correct');fb.className='quiz-feedback show ok';fb.textContent='✅ '+explanation;score++;}
+  else{btn.classList.add('wrong');fb.className='quiz-feedback show fail';fb.textContent='❌ '+explanation;}
+  document.getElementById('quizScore').textContent=score+' / 5';
+  document.getElementById('quizProgress').style.width=(score/5*100)+'%';
+  if(Object.values(quizDone).every(v=>v)){
+    setTimeout(()=>{
+      const el=document.getElementById('quizComplete');el.style.display='block';
+      const msgs=[['🏆','Perfect Score!','Outstanding! You are ready to open a demo account and start practising your first trades.'],['🎉','Great Job!',`You scored ${score}/5. Review the sections you missed and try again.`],['📚','Keep Learning!',`You scored ${score}/5. Go back through Basics, Candles and Risk Management before retaking.`]];
+      const [em,ti,ms]=score===5?msgs[0]:score>=3?msgs[1]:msgs[2];
+      document.getElementById('quizEmoji').textContent=em;
+      document.getElementById('quizCompleteText').textContent=ti;
+      document.getElementById('quizCompleteMsg').textContent=ms;
+      el.scrollIntoView({behavior:'smooth'});
+    },600);
+  }
+}
+function resetQuiz(){
+  score=0;Object.keys(quizDone).forEach(k=>quizDone[k]=false);
+  document.getElementById('quizScore').textContent='0 / 5';
+  document.getElementById('quizProgress').style.width='0%';
+  document.getElementById('quizComplete').style.display='none';
+  ['q1','q2','q3','q4','q5'].forEach(id=>{
+    document.getElementById(id).querySelectorAll('.quiz-opt').forEach(o=>{o.classList.remove('correct','wrong');o.style.pointerEvents='';});
+    const fb=document.getElementById(id+'-fb');fb.className='quiz-feedback';fb.textContent='';
+  });
+}
+</script>
+</body>
+</html>
